@@ -29,7 +29,19 @@ public class MainActivity extends Activity {
         Configuration.getInstance().setUserAgentValue("LineMap/1.0 com.linemap");
         dark=getPreferences(0).getBoolean("dark",false);
         lines=getPreferences(0).getBoolean("lines",true);places=getPreferences(0).getBoolean("places",true);
-        LinearLayout root=new LinearLayout(this);root.setOrientation(1);map=new MapView(this);map.setTileSource(TileSourceFactory.MAPNIK);map.setMultiTouchControls(true);
+        LinearLayout root=new LinearLayout(this);root.setOrientation(1);map=new MapView(this);map.setTileSource(
+    new org.osmdroid.tileprovider.tilesource.XYTileSource(
+        "OpenStreetMap",
+        0,
+        19,
+        256,
+        ".png",
+        new String[]{
+            "https://tile.openstreetmap.org/"
+        },
+        "© OpenStreetMap contributors"
+    )
+);map.setMultiTouchControls(true);
         map.getController().setZoom(14.0);map.getController().setCenter(new GeoPoint(13.53,108.35));
         root.addView(map,new LinearLayout.LayoutParams(-1,0,1));
         bar=new LinearLayout(this);bar.setOrientation(1);root.addView(bar);
