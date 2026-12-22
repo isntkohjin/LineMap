@@ -31,13 +31,13 @@ public class MainActivity extends Activity {
         lines=getPreferences(0).getBoolean("lines",true);places=getPreferences(0).getBoolean("places",true);
         LinearLayout root=new LinearLayout(this);root.setOrientation(1);map=new MapView(this);map.setTileSource(
     new org.osmdroid.tileprovider.tilesource.XYTileSource(
-        "OpenStreetMap",
+        "OSM France",
         0,
         19,
         256,
         ".png",
         new String[]{
-            "https://tile.openstreetmap.org/"
+            "https://a.tile.openstreetmap.fr/osmfr/"
         },
         "© OpenStreetMap contributors"
     )
