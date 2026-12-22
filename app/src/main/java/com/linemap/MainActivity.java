@@ -1,4 +1,5 @@
 package com.linemap;
+import org.osmdroid.events.MapEventsReceiver;
 import android.Manifest;
 import android.app.*;
 import android.content.*;
